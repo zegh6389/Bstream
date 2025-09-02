@@ -1,148 +1,115 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# Financial Management Application
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+This is a comprehensive, production-ready web application for financial management. It allows users to track their income and expenses, manage businesses and categories, and view detailed analytics. The application is built with a modern tech stack and includes advanced features like real-time updates, two-factor authentication, and audit logging.
 
-## ✨ Technology Stack
+## Features
 
-This scaffold provides a robust foundation built with:
+*   **User Authentication**: Secure user registration and login with email/password and OAuth (Google, GitHub). Includes two-factor authentication (2FA) for enhanced security.
+*   **Transaction Management**: Create, edit, and delete income and expense transactions.
+*   **Business & Category Management**: Organize transactions by creating and managing businesses and categories.
+*   **Financial Analytics**: (Coming Soon) Visualize financial data with interactive charts and dashboards.
+*   **Real-time Updates**: Real-time communication between the client and server using WebSockets (Socket.IO).
+*   **Audit Logging**: Keeps a record of important user actions for security and compliance.
+*   **File Attachments**: (Coming Soon) Attach receipts or other documents to transactions.
+*   **Responsive Design**: A modern, responsive UI that works on all devices.
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+## Tech Stack
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+*   **Core Framework**: Next.js 15 (with App Router), React 19, TypeScript 5
+*   **Styling**: Tailwind CSS 4, shadcn/ui, Lucide React, Framer Motion
+*   **State Management & Data Fetching**: Zustand, TanStack Query, Axios
+*   **Database & ORM**: Prisma, SQLite (for development), PostgreSQL (for production)
+*   **Authentication**: NextAuth.js
+*   **Real-time Communication**: Socket.IO
+*   **Testing**: Vitest, React Testing Library
+*   **Deployment**: AWS (S3, RDS, ElastiCache), Docker
 
-### � Admin Features
-- **🔐 Admin Dashboard** - Admin controls for system maintenance
-- **💾 Database Backups** - S3-powered backup and restore functionality
-- **📝 Audit Logging** - Track sensitive operations
-- **🔑 User Management** - Admin privilege management
-See [Admin Guide](docs/admin-guide.md) for details
+## Getting Started
 
-### �📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+Follow these instructions to get the project up and running on your local machine for development and testing purposes.
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+### Prerequisites
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+*   [Node.js](https://nodejs.org/en/) (v18 or later)
+*   [npm](https://www.npmjs.com/)
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+### Installation
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    cd <repository-directory>
+    ```
 
-## 🎯 Why This Scaffold?
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+3.  **Set up environment variables:**
+    Create a `.env` file in the root of the project by copying the example file:
+    ```bash
+    cp .env.example .env
+    ```
+    Update the `.env` file with your own credentials for the following services:
+    *   `NEXTAUTH_SECRET`: A secret key for NextAuth. You can generate one with `openssl rand -hex 32`.
+    *   `DATABASE_URL`: The connection string for your database. For local development, you can leave it as `"file:./custom.db"`.
+    *   `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`: Your Google OAuth credentials.
+    *   `GITHUB_ID` & `GITHUB_SECRET`: Your GitHub OAuth credentials.
+    *   `SMTP_*`: Your SMTP server details for sending emails (e.g., for password resets).
 
-## 🚀 Quick Start
+4.  **Set up the database:**
+    Run the following command to create the database schema:
+    ```bash
+    npm run db:push
+    ```
+
+5.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+    The application will be available at `http://localhost:3000`.
+
+## Project Structure
+
+```
+.
+├── aws/                  # AWS CloudFormation templates and scripts
+├── prisma/               # Prisma schema and migration files
+├── public/               # Static assets
+├── scripts/              # Various utility and deployment scripts
+├── src/
+│   ├── app/              # Next.js App Router pages and API routes
+│   ├── components/       # Reusable React components
+│   ├── hooks/            # Custom React hooks
+│   ├── lib/              # Core application logic, utilities, and configurations
+│   └── types/            # TypeScript type definitions
+├── __tests__/            # Vitest test files
+├── .env.example          # Example environment variables
+├── next.config.ts        # Next.js configuration
+├── package.json          # Project dependencies and scripts
+└── server.ts             # Custom server for Socket.IO integration
+```
+
+## Available Scripts
+
+*   `npm run dev`: Starts the development server with hot-reloading.
+*   `npm run build`: Builds the application for production.
+*   `npm run start`: Starts the production server.
+*   `npm run lint`: Lints the codebase using Next.js's built-in ESLint configuration.
+*   `npm run test`: Runs the test suite using Vitest.
+*   `npm run db:push`: Pushes the Prisma schema to the database.
+*   `npm run db:migrate`: Creates a new database migration.
+*   `npm run aws:deploy`: Deploys the application to AWS (requires PowerShell).
+
+## Testing
+
+This project uses [Vitest](https://vitest.dev/) for unit and integration testing. To run the tests, use the following command:
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+npm run test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## Deployment
 
-## 🤖 Powered by Z.ai
-
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
-
-## 🎨 Available Features & Components
-
-This scaffold includes a comprehensive set of modern web development tools:
-
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
-
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
-
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-## 🤝 Get Started with Z.ai
-
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
-
----
-
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+The application is configured for deployment to AWS. The `aws/` directory contains CloudFormation templates for setting up the necessary infrastructure, and the `scripts/` directory contains deployment scripts. See the `AWS_DEPLOYMENT_CHECKLIST.md` and `AWS_SETUP_GUIDE.md` files for more details.
